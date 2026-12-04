@@ -42,27 +42,165 @@
 
         <section id="beers">
             <h2>Our Beers</h2>
+            <p>Use the buttons to filter by style. Click "Add to Flight" to build your tasting flight.</p>
+
+            <div class="filter-buttons">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="lager">Lager</button>
+                <button type="button" class="filter-btn" data-filter="ipa">IPA</button>
+                <button type="button" class="filter-btn" data-filter="stout">Stout</button>
+                <button type="button" class="filter-btn" data-filter="sour">Sour</button>
+            </div>
+
+            <div class="beer-list">
+                <article class="beer-card" data-style="lager">
+                    <h3>Bow Valley Lager</h3>
+                    <p class="beer-info">Lager &middot; 4.8% ABV</p>
+                    <p>Crisp and clean with a light malt taste. Our most popular beer.</p>
+                    <button type="button" class="add-btn" data-name="Bow Valley Lager">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="lager">
+                    <h3>Prairie Gold Pilsner</h3>
+                    <p class="beer-info">Lager &middot; 5.0% ABV</p>
+                    <p>Golden pilsner with a soft bitterness and a dry finish.</p>
+                    <button type="button" class="add-btn" data-name="Prairie Gold Pilsner">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="ipa">
+                    <h3>Chinook Wind IPA</h3>
+                    <p class="beer-info">IPA &middot; 6.5% ABV</p>
+                    <p>Hoppy and bright with citrus and pine notes.</p>
+                    <button type="button" class="add-btn" data-name="Chinook Wind IPA">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="ipa">
+                    <h3>Hazy Trail IPA</h3>
+                    <p class="beer-info">IPA &middot; 6.2% ABV</p>
+                    <p>Soft and juicy hazy IPA with tropical fruit flavours.</p>
+                    <button type="button" class="add-btn" data-name="Hazy Trail IPA">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="stout">
+                    <h3>Riverbank Oatmeal Stout</h3>
+                    <p class="beer-info">Stout &middot; 5.6% ABV</p>
+                    <p>Smooth and creamy with coffee and chocolate notes.</p>
+                    <button type="button" class="add-btn" data-name="Riverbank Oatmeal Stout">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="stout">
+                    <h3>Midnight Peak Stout</h3>
+                    <p class="beer-info">Stout &middot; 7.0% ABV</p>
+                    <p>Rich, dark and roasty. Best on a cold Calgary night.</p>
+                    <button type="button" class="add-btn" data-name="Midnight Peak Stout">Add to Flight</button>
+                </article>
+
+                <article class="beer-card" data-style="sour">
+                    <h3>Saskatoon Berry Sour</h3>
+                    <p class="beer-info">Sour &middot; 4.5% ABV</p>
+                    <p>Tart and fruity, brewed with local Saskatoon berries.</p>
+                    <button type="button" class="add-btn" data-name="Saskatoon Berry Sour">Add to Flight</button>
+                </article>
+            </div>
         </section>
 
         <section id="flight">
             <h2>Build Your Tasting Flight</h2>
+            <p>Pick up to 4 beers from the list above. Show your flight at the bar when you visit.</p>
+            <p class="flight-count">0 of 4 beers selected</p>
+            <ul class="flight-list">
+                <li class="flight-empty">No beers added yet.</li>
+            </ul>
+            <button type="button" class="btn clear-btn">Clear Flight</button>
         </section>
 
         <section id="events">
             <h2>Tours &amp; Events</h2>
+
+            <div class="event-list">
+                <article class="event-card">
+                    <h3>Brewery Tour</h3>
+                    <p>See how our beer is made, from grain to glass. Each tour ends with a tasting of four beers.</p>
+                    <p class="event-info">Saturdays at 2 PM &middot; 45 minutes &middot; $20 per person</p>
+                </article>
+
+                <article class="event-card">
+                    <h3>Private Events</h3>
+                    <p>Book our taproom for birthdays, team nights, or small parties. Fits up to 40 guests.</p>
+                    <p class="event-info">Available any day &middot; Contact us for pricing</p>
+                </article>
+
+                <article class="event-card">
+                    <h3>Trivia Night</h3>
+                    <p>Bring your friends and test your knowledge. Prizes for the top three teams.</p>
+                    <p class="event-info">Every Wednesday at 7 PM &middot; Free to play</p>
+                </article>
+            </div>
+
+            <a href="#contact" class="btn">Book a Tour or Event</a>
         </section>
 
         <section id="visit">
             <h2>Visit Us</h2>
+            <p class="open-status">Checking hours...</p>
+
+            <div class="visit-info">
+                <div class="address">
+                    <h3>Location</h3>
+                    <address>
+                        123 Riverfront Ave SE<br>
+                        Calgary, AB T2G 0A1<br>
+                        <a href="tel:+14035550123">(403) 555-0123</a><br>
+                        <a href="mailto:hello@bowriverbrewing.ca">hello@bowriverbrewing.ca</a>
+                    </address>
+                </div>
+
+                <div class="hours">
+                    <h3>Taproom Hours</h3>
+                    <table>
+                        <tr><td>Monday</td><td>Closed</td></tr>
+                        <tr><td>Tuesday</td><td>3 PM - 10 PM</td></tr>
+                        <tr><td>Wednesday</td><td>3 PM - 10 PM</td></tr>
+                        <tr><td>Thursday</td><td>3 PM - 10 PM</td></tr>
+                        <tr><td>Friday</td><td>12 PM - 11 PM</td></tr>
+                        <tr><td>Saturday</td><td>12 PM - 11 PM</td></tr>
+                        <tr><td>Sunday</td><td>12 PM - 8 PM</td></tr>
+                    </table>
+                </div>
+            </div>
         </section>
 
         <section id="contact">
             <h2>Contact Us</h2>
+            <p>Questions, tour bookings, or private events? Send us a message and we'll get back to you within two days.</p>
+
+            <form class="contact-form" novalidate>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <label for="topic">What is this about?</label>
+                <select id="topic" name="topic">
+                    <option value="">Choose one</option>
+                    <option value="tour">Brewery Tour</option>
+                    <option value="event">Private Event</option>
+                    <option value="general">General Question</option>
+                </select>
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5"></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+                <p class="form-message"></p>
+            </form>
         </section>
     </main>
 
     <footer>
         <p>&copy; 2026 Bow River Brewing Co.</p>
+        <p>Please drink responsibly.</p>
     </footer>
 
     <script src="js/main.js"></script>
