@@ -26,15 +26,18 @@ tours and events.
 
 The nav bar only links to sections on the same page.
 
-## Features
+## JavaScript Features
 1. Age check - popup asking if you're 18 or older before you can see the site
 2. Beer filter - buttons to filter the beers by style (lager, IPA, stout etc.)
-3. Tasting flight - pick up to 4 beers and they show up in your flight
-4. Contact form - sends to the server with POST /inquiry, server checks the data
-   and sends back a success or error message. Saves to a file and logs in console
+3. Tasting flight - pick up to 4 beers and they show up in your flight.
+   Helps people decide what to try before they visit.
+4. Open now status - the Visit Us section shows if the taproom is open or closed
+   right now and when it opens or closes next. Helps get people to come in.
+
+Extra: contact form checks the fields with JavaScript before submitting.
 
 ## Tools
-HTML, CSS, JavaScript, Node.js, Express, npm, GitHub, Render
+HTML, CSS, JavaScript, Git, GitHub, GitHub Pages
 
 ## Design
 Colours and fonts - still deciding
