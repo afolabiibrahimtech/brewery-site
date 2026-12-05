@@ -4,6 +4,7 @@
     --amber: #d98e04;
     --amber-dark: #b37503;
     --cream: #f7f3ea;
+    --grey: #666;
     --dark: #222;
     --white: #fff;
 }
@@ -151,6 +152,15 @@ section {
     border-color: var(--white);
 }
 
+/* About */
+#about {
+    background-color: var(--white);
+}
+
+#about p {
+    max-width: 750px;
+}
+
 /* Beer filter buttons */
 .filter-buttons {
     display: flex;
@@ -228,4 +238,63 @@ section {
 /* Used by JavaScript to hide filtered beers */
 .hidden {
     display: none;
+}
+
+/* Tasting flight */
+#flight {
+    background-color: var(--white);
+}
+
+.flight-count {
+    font-weight: bold;
+    color: var(--amber-dark);
+}
+
+.flight-list {
+    max-width: 500px;
+    margin-bottom: 1.5rem;
+    list-style: none;
+}
+
+.flight-list li {
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--cream);
+    border-left: 4px solid var(--amber);
+    border-radius: 4px;
+}
+
+.flight-list .flight-empty {
+    font-style: italic;
+    color: var(--grey);
+    border-left-color: var(--grey);
+}
+
+.clear-btn {
+    margin-left: 0;
+}
+
+/* Tours and events */
+.event-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.event-card {
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.event-info {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--river);
+}
+
+#events .btn {
+    margin-left: 0;
 }
