@@ -5,6 +5,9 @@
     --amber-dark: #b37503;
     --cream: #f7f3ea;
     --grey: #666;
+    --light-grey: #ccc;
+    --green: #2e7d32;
+    --red: #c62828;
     --dark: #222;
     --white: #fff;
 }
@@ -297,4 +300,118 @@ section {
 
 #events .btn {
     margin-left: 0;
+}
+
+/* Visit us */
+.open-status {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    font-weight: bold;
+    color: var(--white);
+    background-color: var(--grey);
+    border-radius: 20px;
+}
+
+.open-status.open {
+    background-color: var(--green);
+}
+
+.open-status.closed {
+    background-color: var(--red);
+}
+
+.visit-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+address {
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.hours table {
+    width: 100%;
+    max-width: 400px;
+    border-collapse: collapse;
+}
+
+.hours td {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.hours td:last-child {
+    text-align: right;
+}
+
+/* Contact form */
+#contact {
+    background-color: var(--white);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+}
+
+.contact-form label {
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 0.7rem;
+    font-family: inherit;
+    font-size: 1rem;
+    border: 1px solid var(--light-grey);
+    border-radius: 4px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(217, 142, 4, 0.25);
+}
+
+.contact-form .input-error {
+    border-color: var(--red);
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin: 1.5rem 0 0;
+}
+
+.form-message {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.form-message.success {
+    color: var(--green);
+}
+
+.form-message.error {
+    color: var(--red);
+}
+
+/* Footer */
+footer {
+    padding: 2rem;
+    text-align: center;
+    color: var(--white);
+    background-color: var(--river-dark);
+}
+
+footer p {
+    margin-bottom: 0.3rem;
 }
