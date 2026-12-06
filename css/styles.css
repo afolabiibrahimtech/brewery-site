@@ -415,3 +415,34 @@ footer {
 footer p {
     margin-bottom: 0.3rem;
 }
+
+/* Responsive */
+
+/* Tablets and small laptops */
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.8rem 1rem;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    nav ul {
+        gap: 1.2rem;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    section {
+        padding: 3rem 6%;
+        scroll-margin-top: 110px;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    nav ul {
