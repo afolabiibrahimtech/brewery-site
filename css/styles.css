@@ -416,6 +416,63 @@ footer p {
     margin-bottom: 0.3rem;
 }
 
+/* Age verification */
+body.no-scroll {
+    overflow: hidden;
+}
+
+.age-gate {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    background-color: rgba(20, 54, 64, 0.97);
+}
+
+.age-gate.hidden {
+    display: none;
+}
+
+.age-box {
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    background-color: var(--white);
+    border-top: 6px solid var(--amber);
+    border-radius: 8px;
+}
+
+.age-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    color: var(--amber-dark);
+}
+
+.btn-no {
+    color: var(--river);
+    background-color: transparent;
+    border-color: var(--river);
+}
+
+.btn-no:hover,
+.btn-no:focus {
+    color: var(--white);
+    background-color: var(--river);
+    border-color: var(--river);
+}
+
+.age-denied {
+    margin-top: 1rem;
+    font-weight: bold;
+    color: var(--red);
+}
+
 /* Responsive */
 
 /* Tablets and small laptops */
@@ -446,3 +503,31 @@ footer p {
 /* Phones */
 @media (max-width: 600px) {
     nav ul {
+        justify-content: flex-start;
+        padding-bottom: 0.3rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    #home {
+        min-height: 70vh;
+    }
+
+    #home h1 {
+        font-size: 2.3rem;
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+    }
+
+    .hours table {
+        max-width: none;
+    }
+
+    .contact-form .btn {
+        align-self: stretch;
+    }
+}

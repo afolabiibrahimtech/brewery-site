@@ -7,7 +7,20 @@
     <title>Bow River Brewing Co.</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="no-scroll">
+
+    <div class="age-gate" id="age-gate">
+        <div class="age-box">
+            <p class="age-logo">Bow River Brewing Co.</p>
+            <h2>Are you 18 or older?</h2>
+            <p>You must be of legal drinking age in Alberta to visit this site.</p>
+            <div class="age-buttons">
+                <button type="button" class="btn" id="age-yes">Yes, I'm 18+</button>
+                <button type="button" class="btn btn-no" id="age-no">No</button>
+            </div>
+            <p class="age-denied hidden" id="age-denied">Sorry, you need to be 18 or older to visit our site.</p>
+        </div>
+    </div>
 
     <header>
         <a href="#home" class="logo">Bow River Brewing Co.</a>
