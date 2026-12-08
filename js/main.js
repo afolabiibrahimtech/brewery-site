@@ -81,3 +81,83 @@ filterButtons.forEach(function (button) {
         });
     });
 });
+
+
+// Tasting flight
+const addButtons = document.querySelectorAll(".add-btn");
+const flightList = document.querySelector(".flight-list");
+const flightCount = document.querySelector(".flight-count");
+const clearButton = document.querySelector(".clear-btn");
+const maxBeers = 4;
+
+// Load a saved flight, or start with an empty one
+let flight = JSON.parse(localStorage.getItem("flight")) || [];
+
+function showFlight() {
+    flightList.innerHTML = "";
+
+    if (flight.length === 0) {
+        flightList.innerHTML = '<li class="flight-empty">No beers added yet.</li>';
+    }
+
+    flight.forEach(function (beer, index) {
+        const item = document.createElement("li");
+        item.textContent = beer;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-btn";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", "Remove " + beer);
+
+        removeButton.addEventListener("click", function () {
+            flight.splice(index, 1);
+            saveFlight();
+        });
+
+        item.appendChild(removeButton);
+        flightList.appendChild(item);
+    });
+
+    flightCount.textContent = flight.length + " of " + maxBeers + " beers selected";
+    if (flight.length === maxBeers) {
+        flightCount.textContent += " - your flight is full!";
+    }
+
+    // Update the Add buttons on the beer cards
+    addButtons.forEach(function (button) {
+        const name = button.dataset.name;
+
+        if (flight.includes(name)) {
+            button.textContent = "Added";
+            button.disabled = true;
+        } else {
+            button.textContent = "Add to Flight";
+            button.disabled = flight.length === maxBeers;
+        }
+    });
+}
+
+function saveFlight() {
+    localStorage.setItem("flight", JSON.stringify(flight));
+    showFlight();
+}
+
+addButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const name = button.dataset.name;
+
+        if (flight.length < maxBeers && !flight.includes(name)) {
+            flight.push(name);
+            saveFlight();
+        }
+    });
+});
+
+clearButton.addEventListener("click", function () {
+    flight = [];
+    saveFlight();
+});
+
+// Show the flight when the page first loads
+showFlight();

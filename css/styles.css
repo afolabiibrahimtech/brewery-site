@@ -255,6 +255,12 @@ section {
     background-color: var(--river-dark);
 }
 
+.add-btn:disabled {
+    color: var(--grey);
+    background-color: var(--light-grey);
+    cursor: not-allowed;
+}
+
 /* Used by JavaScript to hide filtered beers */
 .hidden {
     display: none;
@@ -277,6 +283,10 @@ section {
 }
 
 .flight-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
     padding: 0.8rem 1rem;
     margin-bottom: 0.5rem;
     background-color: var(--cream);
@@ -288,6 +298,22 @@ section {
     font-style: italic;
     color: var(--grey);
     border-left-color: var(--grey);
+}
+
+.remove-btn {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+    color: var(--red);
+    background-color: transparent;
+    border: 1px solid var(--red);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-btn:hover,
+.remove-btn:focus {
+    color: var(--white);
+    background-color: var(--red);
 }
 
 .clear-btn {
