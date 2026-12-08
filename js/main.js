@@ -22,3 +22,36 @@ ageYes.addEventListener("click", function () {
 ageNo.addEventListener("click", function () {
     ageDenied.classList.remove("hidden");
 });
+
+
+// Hamburger menu
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+const navLinks = document.querySelectorAll("#main-nav a");
+
+function openMenu() {
+    mainNav.classList.add("open");
+    menuToggle.innerHTML = "&#10005;";
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close menu");
+}
+
+function closeMenu() {
+    mainNav.classList.remove("open");
+    menuToggle.innerHTML = "&#9776;";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+}
+
+menuToggle.addEventListener("click", function () {
+    if (mainNav.classList.contains("open")) {
+        closeMenu();
+    } else {
+        openMenu();
+    }
+});
+
+// Close the menu after a link is tapped
+navLinks.forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+});

@@ -89,6 +89,23 @@ nav a:focus {
     border-bottom-color: var(--amber);
 }
 
+/* Hamburger button - hidden on large screens */
+.menu-toggle {
+    display: none;
+    padding: 0 0.3rem;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--white);
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus {
+    color: var(--amber);
+}
+
 /* Sections */
 section {
     padding: 4rem 10%;
@@ -475,36 +492,56 @@ body.no-scroll {
 
 /* Responsive */
 
-/* Tablets and small laptops */
+/* Tablets and phones - hamburger menu */
 @media (max-width: 900px) {
     header {
-        flex-direction: column;
-        gap: 0.6rem;
         padding: 0.8rem 1rem;
     }
 
+    .menu-toggle {
+        display: block;
+    }
+
     nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
         width: 100%;
-        overflow-x: auto;
+        background-color: var(--river);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav.open {
+        display: block;
     }
 
     nav ul {
-        gap: 1.2rem;
-        justify-content: center;
-        white-space: nowrap;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    nav a {
+        display: block;
+        padding: 0.9rem 1.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav a:hover,
+    nav a:focus {
+        background-color: var(--river-dark);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
     }
 
     section {
         padding: 3rem 6%;
-        scroll-margin-top: 110px;
     }
 }
 
 /* Phones */
 @media (max-width: 600px) {
-    nav ul {
-        justify-content: flex-start;
-        padding-bottom: 0.3rem;
+    .logo {
+        font-size: 1.15rem;
     }
 
     h2 {
