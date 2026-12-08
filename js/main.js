@@ -55,3 +55,29 @@ menuToggle.addEventListener("click", function () {
 navLinks.forEach(function (link) {
     link.addEventListener("click", closeMenu);
 });
+
+
+// Beer filter
+const filterButtons = document.querySelectorAll(".filter-btn");
+const beerCards = document.querySelectorAll(".beer-card");
+
+filterButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        const filter = button.dataset.filter;
+
+        // Highlight only the clicked button
+        filterButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+        });
+        button.classList.add("active");
+
+        // Show beers that match, hide the rest
+        beerCards.forEach(function (card) {
+            if (filter === "all" || card.dataset.style === filter) {
+                card.classList.remove("hidden");
+            } else {
+                card.classList.add("hidden");
+            }
+        });
+    });
+});
