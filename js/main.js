@@ -161,3 +161,75 @@ clearButton.addEventListener("click", function () {
 
 // Show the flight when the page first loads
 showFlight();
+
+
+// Open now status
+const openStatus = document.querySelector(".open-status");
+
+// Opening hours in 24-hour time. Index 0 is Sunday, 6 is Saturday.
+// null means closed all day.
+const hours = [
+    { open: 12, close: 20 }, // Sunday
+    null,                    // Monday
+    { open: 15, close: 22 }, // Tuesday
+    { open: 15, close: 22 }, // Wednesday
+    { open: 15, close: 22 }, // Thursday
+    { open: 12, close: 23 }, // Friday
+    { open: 12, close: 23 }  // Saturday
+];
+
+const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// Turns 15 into "3 PM", 12 into "12 PM"
+function formatTime(hour) {
+    if (hour === 12) {
+        return "12 PM";
+    } else if (hour > 12) {
+        return (hour - 12) + " PM";
+    } else {
+        return hour + " AM";
+    }
+}
+
+function updateOpenStatus() {
+    const now = new Date();
+    const day = now.getDay();
+    const time = now.getHours() + now.getMinutes() / 60;
+    const today = hours[day];
+
+    // Open right now
+    if (today && time >= today.open && time < today.close) {
+        openStatus.textContent = "Open now - closes at " + formatTime(today.close);
+        openStatus.classList.add("open");
+        openStatus.classList.remove("closed");
+        return;
+    }
+
+    openStatus.classList.add("closed");
+    openStatus.classList.remove("open");
+
+    // Closed now, but opens later today
+    if (today && time < today.open) {
+        openStatus.textContent = "Closed - opens today at " + formatTime(today.open);
+        return;
+    }
+
+    // Closed for the rest of today, so find the next open day
+    for (let i = 1; i <= 7; i++) {
+        const nextDay = (day + i) % 7;
+
+        if (hours[nextDay]) {
+            let dayText = dayNames[nextDay];
+            if (i === 1) {
+                dayText = "tomorrow";
+            }
+            openStatus.textContent = "Closed - opens " + dayText + " at " + formatTime(hours[nextDay].open);
+            return;
+        }
+    }
+}
+
+updateOpenStatus();
+
+// Check again every minute
+setInterval(updateOpenStatus, 60000);
