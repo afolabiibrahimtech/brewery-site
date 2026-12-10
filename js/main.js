@@ -233,3 +233,73 @@ updateOpenStatus();
 
 // Check again every minute
 setInterval(updateOpenStatus, 60000);
+
+
+// Contact form validation
+const contactForm = document.querySelector(".contact-form");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const topicInput = document.getElementById("topic");
+const messageInput = document.getElementById("message");
+const formMessage = document.querySelector(".form-message");
+const formFields = [nameInput, emailInput, topicInput, messageInput];
+
+// Simple email check: text@text.text
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+contactForm.addEventListener("submit", function (event) {
+    // Stop the page from reloading
+    event.preventDefault();
+
+    const errors = [];
+    const badFields = [];
+
+    // Clear old errors first
+    formFields.forEach(function (field) {
+        field.classList.remove("input-error");
+    });
+
+    if (nameInput.value.trim().length < 2) {
+        errors.push("Please enter your name.");
+        badFields.push(nameInput);
+    }
+
+    if (!emailPattern.test(emailInput.value.trim())) {
+        errors.push("Please enter a valid email address.");
+        badFields.push(emailInput);
+    }
+
+    if (topicInput.value === "") {
+        errors.push("Please choose what your message is about.");
+        badFields.push(topicInput);
+    }
+
+    if (messageInput.value.trim().length < 10) {
+        errors.push("Your message should be at least 10 characters.");
+        badFields.push(messageInput);
+    }
+
+    if (errors.length > 0) {
+        badFields.forEach(function (field) {
+            field.classList.add("input-error");
+        });
+        badFields[0].focus();
+
+        formMessage.textContent = errors.join(" ");
+        formMessage.classList.add("error");
+        formMessage.classList.remove("success");
+    } else {
+        const firstName = nameInput.value.trim().split(" ")[0];
+        formMessage.textContent = "Thanks, " + firstName + "! We got your message and will reply within two days.";
+        formMessage.classList.add("success");
+        formMessage.classList.remove("error");
+        contactForm.reset();
+    }
+});
+
+// Remove the red border as soon as the user starts fixing a field
+formFields.forEach(function (field) {
+    field.addEventListener("input", function () {
+        field.classList.remove("input-error");
+    });
+});
